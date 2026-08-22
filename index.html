@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mirieli Silva | Lash Designer & Mentora em Caraguatatuba</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-dark: #0a0808;
+            --bg-card: rgba(25, 20, 22, 0.85);
+            --gold-primary: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #ffe599, #d4af37, #aa820a);
+            --gold-glow: rgba(212, 175, 55, 0.35);
+            --whatsapp: #25d366;
+            --whatsapp-glow: rgba(37, 211, 102, 0.4);
+            --text-title: #fdfbf7;
+            --text-body: #c5c1b8;
+            --border: rgba(212, 175, 55, 0.2);
+            --border-glow: rgba(212, 175, 55, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Lights */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(140px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glow-1 {
+            top: -10%;
+            left: 20%;
+            width: 50vw;
+            height: 50vw;
+            max-width: 600px;
+            max-height: 600px;
+            background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 8, 8, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-title);
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .brand span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-body);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold-primary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.75rem 1.6rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: #000;
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px var(--gold-glow);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #fff;
+            box-shadow: 0 0 15px var(--whatsapp-glow);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px var(--whatsapp-glow);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 9rem 8% 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--gold-primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            color: var(--text-title);
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 1.5vw, 1.15rem);
+            margin-bottom: 2rem;
+            color: var(--text-body);
+        }
+
+        .hero-img-box {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 0 30px var(--gold-glow);
+        }
+
+        .hero-img-box img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Story Section */
+        .story-section {
+            padding: 4rem 8%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .story-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: clamp(1.8rem, 4vw, 3rem);
+            backdrop-filter: blur(10px);
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .story-img-box {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .story-img-box img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .story-card h2 {
+            color: var(--text-title);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Banner Middle */
+        .banner-middle {
+            padding: 2rem 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .banner-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            max-height: 350px;
+        }
+
+        .banner-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(10, 8, 8, 0.95) 0%, rgba(10, 8, 8, 0.4) 60%, transparent 100%);
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+        }
+
+        .banner-content h3 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: var(--text-title);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Catalog Tabs */
+        .catalog-section {
+            padding: 4rem 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--text-title);
+            margin-bottom: 2.5rem;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-body);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--gold-gradient);
+            color: #000;
+            border-color: transparent;
+        }
+
+        .grid-catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .item-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .item-card:hover {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 20px var(--gold-glow);
+            transform: translateY(-4px);
+        }
+
+        .item-img-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background: #151214;
+        }
+
+        .item-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .item-card:hover .item-img-container img {
+            transform: scale(1.08);
+        }
+
+        .item-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .item-card h3 {
+            color: var(--text-title);
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .item-card p {
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .price-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .price-box .main-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--gold-primary);
+        }
+
+        .price-box .sub-price {
+            font-size: 0.8rem;
+            color: var(--text-body);
+        }
+
+        /* Protocol / Rules */
+        .rules-section {
+            padding: 4rem 8%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .rule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 1.8rem;
+            border-radius: 16px;
+        }
+
+        .rule-card i {
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+        }
+
+        .rule-card h4 {
+            color: var(--text-title);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Feedbacks */
+        .feedbacks-section {
+            padding: 4rem 8%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feedbacks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .feedback-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+            border-radius: 12px;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #25d366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px var(--whatsapp-glow);
+            z-index: 1000;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 8%;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text { text-align: center; }
+            .hero-img-box { max-width: 400px; margin: 0 auto; }
+            .story-card { grid-template-columns: 1fr; text-align: center; }
+            .story-img-box { max-width: 350px; margin: 0 auto; }
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .tabs { flex-wrap: wrap; }
+            .banner-overlay { background: rgba(10, 8, 8, 0.7); text-align: center; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow glow-1"></div>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="brand">Mirieli <span>Silva</span></a>
+        <nav>
+            <a href="#sobre">Sobre Mim</a>
+            <a href="#procedimentos">Procedimentos</a>
+            <a href="#regras">Agendamento</a>
+            <a href="#feedbacks">Depoimentos</a>
+        </nav>
+        <a href="https://wa.me/5512981736709?text=Ol%C3%A1%20Mirieli!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" class="btn btn-whatsapp">
+            <i data-lucide="message-circle" size="18"></i> Agendar Horário
+        </a>
+    </header>
+
+    <!-- Hero com Imagem Principal (Coroa) -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="hero-tag">Lash Designer & Mentora Profissional</span>
+            <h1>Transformo Olhares em <span>Autoconfiança</span></h1>
+            <p>Especialista em extensões de cílios com técnica, leveza e durabilidade em Caraguatatuba. Realce sua beleza natural ou especialize-se no mercado.</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="https://wa.me/5512981736709?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20meu%20hor%C3%A1rio." target="_blank" class="btn btn-gold">
+                    Agendar via WhatsApp
+                </a>
+                <a href="#procedimentos" class="btn" style="border: 1px solid var(--border); color: var(--text-title);">Ver Catálogo</a>
+            </div>
+        </div>
+        <div class="hero-img-box">
+            <img src="mirieli-coroa.jpg" alt="Mirieli Silva Lash Designer">
+        </div>
+    </section>
+
+    <!-- Sobre / Trajetória com Imagem Sorrindo -->
+    <section class="story-section" id="sobre">
+        <div class="story-card">
+            <div class="story-img-box">
+                <img src="mirieli-sorrindo.jpg" alt="Mirieli Silva Sorrindo">
+            </div>
+            <div>
+                <h2>Seja Bem-Vinda ao Studio Mirieli Silva</h2>
+                <p>Sou Mirieli, tenho 27 anos e atuo há 3 anos como extensionista profissional de cílios e mentora na área da beleza. Minha trajetória começou em 2022, após recomeçar do zero ao lado do meu filho. Mãe solo, empreendedora e mulher de fé, tenho como propósito de vida transformar a autoestima de mulheres e formar novas profissionais de destaque.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Intermediário com Foto Borboletas -->
+    <section class="banner-middle">
+        <div class="banner-card">
+            <img src="mirieli-borboletas.jpg" alt="Transformação do Olhar">
+            <div class="banner-overlay">
+                <div class="banner-content">
+                    <h3>Agende seu horário comigo</h3>
+                    <p style="margin-bottom: 1.2rem; color: #e5e1d8;">E vamos realçar ainda mais o seu olhar!</p>
+                    <a href="https://wa.me/5512981736709?text=Ol%C3%A1!%20Quero%20real%C3%A7ar%20meu%20olhar%20com%20voc%C3%AA." target="_blank" class="btn btn-gold">Falar no WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Serviços -->
+    <section class="catalog-section" id="procedimentos">
+        <h2 class="section-title">Modelos & Valores</h2>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="filterCatalog('natural', this)">Fios Naturais & Delicados</button>
+            <button class="tab-btn" onclick="filterCatalog('capping', this)">Técnicas no Capping & Volume</button>
+        </div>
+
+        <!-- Categoria 1: Fios Naturais -->
+        <div class="grid-catalog" id="cat-natural">
+            <div class="item-card">
+                <div class="item-img-container">
+                    <img src="fox-eyes.jpg" alt="Modelo Fox Eyes">
+                </div>
+                <div class="item-content">
+                    <div>
+                        <h3>Modelo Fox Eyes</h3>
+                        <p>Efeito alongado nas extremidades para um olhar sutil e marcante.</p>
+                        <small>⏱ Duração: 02 HORAS | Até 21 dias</small>
+                    </div>
+                    <div class="price-box">
+                        <div>
+                            <span class="main-price">R$ 170,00</span>
+                            <div class="sub-price">Manutenção: R$ 120,00</div>
+                        </div>
+                        <a href="https://wa.me/5512981736709?text=Quero%20agendar%20o%20modelo%20Fox%20Eyes" target="_blank" class="btn btn-whatsapp"><i data-lucide="calendar"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <div class="item-img-container">
+                    <img src="volume-brasileiro.jpg" alt="Volume Brasileiro">
+                </div>
+                <div class="item-content">
+                    <div>
+                        <h3>Volume Brasileiro</h3>
+                        <p>Acabamento delicado e bem alinhado para valorizar o olhar com leveza.</p>
+                        <small>⏱ Duração: 02 HORAS | Até 21 dias</small>
+                    </div>
+                    <div class="price-box">
+                        <div>
+                            <span class="main-price">R$ 165,00</span>
+                            <div class="sub-price">Manutenção: R$ 100,00</div>
+                        </div>
+                        <a href="https://wa.me/5512981736709?text=Quero%20agendar%20o%20Volume%20Brasileiro" target="_blank" class="btn btn-whatsapp"><i data-lucide="calendar"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <div class="item-img-container">
+                    <img src="volume-egipcio-3d.jpg" alt="Volume Egípcio 3D">
+                </div>
+                <div class="item-content">
+                    <div>
+                        <h3>Volume Egípcio 3D</h3>
+                        <p>Preenchimento moderado e leve que destaca a beleza dos seus olhos.</p>
+                        <small>⏱ Duração: 02 HORAS | Até 21 dias</small>
+                    </div>
+                    <div class="price-box">
+                        <div>
+                            <span class="main-price">R$ 145,00</span>
+                            <div class="sub-price">Manutenção: R$ 100,00</div>
+                        </div>
+                        <a href="https://wa.me/5512981736709?text=Quero%20agendar%20o%20Volume%20Eg%C3%ADpcio%203D" target="_blank" class="btn btn-whatsapp"><i data-lucide="calendar"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <div class="item-img-container">
+                    <img src="volume-glamour-5d.jpg" alt="Volume Glamour 5D">
+                </div>
+                <div class="item-content">
+                    <div>
+                        <h3>Volume Glamour 5D</h3>
+                        <p>Densidade levemente acentuada com fios extremamente suaves.</p>
+                        <small>⏱ Duração: 02 HORAS | Até 21 dias</small>
+                    </div>
+                    <div class="price-box">
+                        <div>
+                            <span class="main-price">R$ 165,00</span>
+                            <div class="sub-price">Manutenção: R$ 100,00</div>
+                        </div>
+                        <a href="https://wa.me/5512981736709?text=Quero%20agendar%20o%20Glamour%205D" target="_blank" class="btn btn-whatsapp"><i data-lucide="calendar"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categoria 2: Capping / Marcantes -->
+        <div class="grid-catalog" id="cat-capping" style="display: none;">
+            <div class="item-card">
+                <div class="item-img-container">
+                    <img src="mega-brasileiro-v8.jpg" alt="Mega Brasileiro V8">
+                </div>
+                <div class="item-content">
+                    <div>
+                        <h3>Mega Brasileiro V8</h3>
+                        <p>Técnica cheia no capping. Máxima fixação, retenção e durabilidade.</p>
+                        <small>⏱ Duração: 03 HORAS | Até 30 dias</small>
+                    </div>
+                    <div class="price-box">
+                        <div>
+                            <span class="main-price">R$ 200,00</span>
+                            <div class="sub-price">Manutenção: R$ 150,00</div>
+                        </div>
+                        <a href="https://wa.me/5512981736709?text=Quero%20agendar%20Mega%20Brasileiro%20V8" target="_blank" class="btn btn-whatsapp"><i data-lucide="calendar"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <div class="item-img-container">
+                    <img src="mega-fox-eyes.jpg" alt="Mega Fox Eyes">
+                </div>
+                <div class="item-content">
+                    <div>
+                        <h3>Mega Fox Eyes</h3>
+                        <p>Desenho marcante e muito denso acentuando o olhar.</p>
+                        <small>⏱ Duração: 03 HORAS | Até 30 dias</small>
+                    </div>
+                    <div class="price-box">
+                        <div>
+                            <span class="main-price">R$ 195,00</span>
+                            <div class="sub-price">Manutenção: R$ 150,00</div>
+                        </div>
+                        <a href="https://wa.me/5512981736709?text=Quero%20agendar%20Mega%20Fox%20Eyes" target="_blank" class="btn btn-whatsapp"><i data-lucide="calendar"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <div class="item-img-container">
+                    <img src="volume-brasileiro-2.jpg" alt="Volume Brasileiro 2">
+                </div>
+                <div class="item-content">
+                    <div>
+                        <h3>Volume Brasileiro 2</h3>
+                        <p>Preenchimento mais volumoso e alinhado com técnica no capping.</p>
+                        <small>⏱ Duração: 03 HORAS | Até 25 dias</small>
+                    </div>
+                    <div class="price-box">
+                        <div>
+                            <span class="main-price">R$ 170,00</span>
+                            <div class="sub-price">Manutenção: R$ 110,00</div>
+                        </div>
+                        <a href="https://wa.me/5512981736709?text=Quero%20agendar%20o%20Volume%20Brasileiro%202" target="_blank" class="btn btn-whatsapp"><i data-lucide="calendar"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <div class="item-img-container">
+                    <img src="modelo-marrom.jpg" alt="Modelo Marrom">
+                </div>
+                <div class="item-content">
+                    <div>
+                        <h3>Modelo Marrom</h3>
+                        <p>Volume marcante com tom amarronzado sofisticado e elegante.</p>
+                        <small>⏱ Duração: 03 HORAS | Até 25 dias</small>
+                    </div>
+                    <div class="price-box">
+                        <div>
+                            <span class="main-price">R$ 170,00</span>
+                            <div class="sub-price">Manutenção: R$ 110,00</div>
+                        </div>
+                        <a href="https://wa.me/5512981736709?text=Quero%20agendar%20o%20Modelo%20Marrom" target="_blank" class="btn btn-whatsapp"><i data-lucide="calendar"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regras e Localização -->
+    <section class="rules-section" id="regras">
+        <h2 class="section-title">Protocolo de Agendamento</h2>
+        <div class="rules-grid">
+            <div class="rule-card">
+                <i data-lucide="credit-card" size="28"></i>
+                <h4>Reserva de Horário</h4>
+                <p>Confirmado mediante o pagamento de <strong>50% do valor total</strong> como sinal (garante a vaga e não é reembolsável). O restante é pago no dia do procedimento.</p>
+            </div>
+            <div class="rule-card">
+                <i data-lucide="clock" size="28"></i>
+                <h4>Pontualidade</h4>
+                <p>Tolerância máxima de <strong>15 minutos</strong> de atraso para não comprometer as próximas clientes. Chegue com alguns minutos de antecedência.</p>
+            </div>
+            <div class="rule-card">
+                <i data-lucide="map-pin" size="28"></i>
+                <h4>Localização</h4>
+                <p>Av. Josefa Gonçalves de Almeida, nº 275 - Parque Balneário, Caraguatatuba (próximo ao mercado Atacadão). CEP: 11668-010.</p>
+            </div>
+            <div class="rule-card">
+                <i data-lucide="calendar-days" size="28"></i>
+                <h4>Horários de Atendimento</h4>
+                <p>Segunda a Sexta: 08:00h às 18:30h<br>Sábado: 08:00h às 15:00h</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="feedbacks-section" id="feedbacks">
+        <h2 class="section-title">O que dizem as Clientes</h2>
+        <div class="feedbacks-grid">
+            <div class="feedback-card">
+                "Você sabe deixar as mulheres lindas né! Tô me amando demais, você arrasou!"
+            </div>
+            <div class="feedback-card">
+                "Você foi a melhor indicação que tive. Não te troco por nada, mãos de fada!"
+            </div>
+            <div class="feedback-card">
+                "Faz 1 mês e 1 semana e meus cílios ainda estão super cheios! Trabalho maravilhoso."
+            </div>
+            <div class="feedback-card">
+                "Que paz nesse Studio! Obrigada pelo carinho e pela recepção maravilhosa."
+            </div>
+        </div>
+    </section>
+
+    <!-- Botão Flutuante -->
+    <a href="https://wa.me/5512981736709?text=Ol%C3%A1%20Mirieli!%20Vim%20pelo%20seu%20site%20e%20quero%20agendar." class="whatsapp-float" target="_blank">
+        <i data-lucide="message-circle" size="32"></i>
+    </a>
+
+    <footer>
+        <p>&copy; 2026 Mirieli Silva - Lash Designer & Mentora. Todos os direitos reservados.</p>
+        <p style="margin-top: 5px; opacity: 0.6;">Desenvolvido por HospedaWeb</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function filterCatalog(category, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (category === 'natural') {
+                document.getElementById('cat-natural').style.display = 'grid';
+                document.getElementById('cat-capping').style.display = 'none';
+            } else {
+                document.getElementById('cat-natural').style.display = 'none';
+                document.getElementById('cat-capping').style.display = 'grid';
+            }
+        }
+    </script>
+</body>
+</html>
